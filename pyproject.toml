@@ -1,6 +1,6 @@
 [project]
 name = "todo-background"
-version = "0.1.5"
+version = "0.1.8"
 description = "Automatically update desktop wallpaper images with todo.txt task lists and statistics"
 authors = [
     {name = "Todo Background Team"}
