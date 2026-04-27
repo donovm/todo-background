@@ -29,10 +29,26 @@ def calculate_stats(
     # Generate timestamp if not provided
     if timestamp is None:
         from datetime import datetime
-        tz = get_timezone(config.timezone)
-        now = datetime.now(tz)
-        # Format as ISO with only minute precision (YYYY-MM-DDTHH:MM)
-        timestamp = now.strftime("%Y-%m-%dT%H:%M")
+
+        # Use configured timezone if provided, otherwise use system local time
+        if config.timezone:
+            tz = get_timezone(config.timezone)
+            now = datetime.now(tz)
+        else:
+            # Use system local timezone
+            now = datetime.now().astimezone()
+
+        # Format as: YYYY-MM-DD HH:MM AM/PM Timezone
+        # Example: 2026-04-14 03:30 PM CDT
+        date_str = now.strftime("%Y-%m-%d")
+        time_str = now.strftime("%I:%M %p")  # HH:MM AM/PM
+        tz_name = now.strftime("%Z")  # Timezone abbreviation
+
+        # If %Z returns empty (shouldn't happen), fallback to configured timezone name
+        if not tz_name and config.timezone:
+            tz_name = config.timezone
+
+        timestamp = f"{date_str} {time_str} {tz_name}"
     # Get current date in configured timezone
     timezone = get_timezone(config.timezone)
     today = get_current_date(timezone)

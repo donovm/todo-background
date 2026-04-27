@@ -4,7 +4,7 @@ Utility functions for todo_background.
 Contains color parsing, timezone handling, and common utilities.
 """
 
-from datetime import datetime, date
+from datetime import datetime, date, timedelta
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 
@@ -130,8 +130,8 @@ def get_week_boundaries(target_date: date) -> tuple[date, date]:
     """
     # Monday is 0, Sunday is 6
     days_since_monday = target_date.weekday()
-    monday = target_date.replace(day=target_date.day - days_since_monday)
-    sunday = monday.replace(day=monday.day + 6)
+    monday = target_date - timedelta(days=days_since_monday)
+    sunday = monday + timedelta(days=6)
     return (monday, sunday)
 
 
